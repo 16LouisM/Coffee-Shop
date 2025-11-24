@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Coffee Shop - Contact</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Same header/nav as index.html -->
+    <header> 
+        <a href="index.html">
+            <img src="images/Est. 2025.png" class="logo" alt="Café logo" >
+            </a>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h2>Contact Us</h2>
+        <form action="#" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            
+            <!-- Inline CSS for button -->
+            <button type="submit" 
+                    style="background-color: #6f4e37; 
+                           color: white; 
+                           padding: 0.5rem 2rem;
+                           border: none;
+                           cursor: pointer;">
+                Send
+            </button>
+        </form>
+        
+        <p>Or email us directly: 
+            <a href="mailto:info@coffeeshop.com">info@Coffee Shop.com</a>
+        </p>
+        <p>Follow us on 
+            <a href="https://instagram.com/coffeeshop" target="_blank">Instagram</a>
+        </p>
+    </main>
+    
+    <!-- Same footer as index.html -->
+</body>
+</html>

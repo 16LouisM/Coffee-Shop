@@ -1,0 +1,94 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f1ea;
+}
+
+/* Header Styles */
+header {
+    background-color: #6f4e37;
+    padding: 1rem;
+    text-align: center;
+}
+
+.logo {
+    width: 88px;
+    height: auto;
+    
+}
+
+/* Navigation Styles */
+nav {
+    background-color: #6f4e37;
+    padding: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Main Content Styles */
+main {
+    padding: 2rem;
+    min-height: 60vh;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #6f4e37;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Image Slider Animation */
+.slider {
+    width: 500px;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slide {
+    width: 300px;
+    height: 300px;
+    position: absolute;
+
+    opacity: 0;
+    animation: slideAnim 10s infinite;
+}
+
+@keyframes slideAnim {
+    25% { opacity: 1; }
+    40% { opacity: 0; }
+}
+
+.slide:nth-child(1) { animation-delay: 0s;
+}
+
+.slide:nth-child(2) { animation-delay: 2s; 
+}
+.logo{
+    position: absolute;
+      top: 0;
+      left: 0;
+}
