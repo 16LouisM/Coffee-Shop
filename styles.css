@@ -1,94 +1,511 @@
-/* Global Styles */
+/* =========================================================
+   The Coffee Shop — Stylesheet
+   Palette: roasted coffee browns, warm parchment, gold & sage accents
+   Type: Fraunces (display) + Work Sans (body/UI)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Colors */
+    --espresso: #2e1c12;
+    --coffee: #6f4e37;
+    --coffee-light: #8a6650;
+    --coffee-dark: #4a3225;
+    --cream: #faf6ee;
+    --parchment: #efe4d2;
+    --parchment-dark: #e3d5bd;
+    --gold: #b8873f;
+    --gold-light: #d7ab6b;
+    --sage: #6b7a54;
+    --ink: #241811;
+    --white: #ffffff;
+
+    /* Type */
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Work Sans', Arial, sans-serif;
+
+    /* Layout */
+    --max-width: 1100px;
+    --radius: 10px;
+    --shadow-soft: 0 4px 16px rgba(46, 28, 18, 0.12);
+    --shadow-lift: 0 12px 28px rgba(46, 28, 18, 0.18);
+    --transition: 0.25s ease;
+}
+
+/* =========================================================
+   Reset & Base
+   ========================================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    background-color: #f4f1ea;
+html {
+    scroll-behavior: smooth;
 }
 
-/* Header Styles */
+body {
+    font-family: var(--font-body);
+    line-height: 1.65;
+    background-color: var(--cream);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--espresso);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    max-width: 65ch;
+}
+
+a {
+    color: var(--coffee);
+}
+
+::selection {
+    background: var(--gold-light);
+    color: var(--espresso);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
 header {
-    background-color: #6f4e37;
-    padding: 1rem;
+    background: linear-gradient(160deg, var(--espresso), var(--coffee));
+    padding: 1.25rem 1.5rem;
     text-align: center;
+    position: relative;
 }
 
 .logo {
     width: 88px;
     height: auto;
-    
+    display: inline-block;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+    transition: transform var(--transition);
 }
 
-/* Navigation Styles */
+header a {
+    display: inline-block;
+    line-height: 0;
+}
+
+header a:hover .logo {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+/* =========================================================
+   Navigation
+   ========================================================= */
 nav {
-    background-color: #6f4e37;
-    padding: 1rem;
+    background-color: var(--coffee-dark);
+    padding: 0.85rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 nav ul {
     list-style: none;
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: 2.25rem;
 }
 
 nav a {
-    color: white;
+    color: var(--cream);
     text-decoration: none;
-    font-weight: bold;
-}
-
-/* Main Content Styles */
-main {
-    padding: 2rem;
-    min-height: 60vh;
-}
-
-/* Footer Styles */
-footer {
-    background-color: #6f4e37;
-    color: white;
-    text-align: center;
-    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     position: relative;
+    padding-bottom: 4px;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
     bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold-light);
+    transition: width var(--transition);
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
     width: 100%;
 }
 
-/* Image Slider Animation */
+nav a:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   Main / Layout
+   ========================================================= */
+main {
+    flex: 1;
+    padding: 2.5rem 1.5rem 3.5rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+main > h1,
+main > h2 {
+    text-align: center;
+}
+
+main > p {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* =========================================================
+   Hero Image Slider
+   ========================================================= */
 .slider {
-    width: 500px;
-    height: 300px;
+    width: 100%;
+    max-width: 640px;
+    height: 340px;
     overflow: hidden;
     position: relative;
+    margin: 0 auto 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    background-color: var(--parchment-dark);
 }
 
 .slide {
-    width: 300px;
-    height: 300px;
+    width: 100%;
+    height: 100%;
     position: absolute;
-
+    top: 0;
+    left: 0;
+    object-fit: cover;
     opacity: 0;
-    animation: slideAnim 10s infinite;
+    animation: slideAnim 15s infinite;
 }
 
 @keyframes slideAnim {
-    25% { opacity: 1; }
-    40% { opacity: 0; }
+    0%   { opacity: 0; }
+    4%   { opacity: 1; }
+    20%  { opacity: 1; }
+    26%  { opacity: 0; }
+    100% { opacity: 0; }
 }
 
-.slide:nth-child(1) { animation-delay: 0s;
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 3s; }
+.slide:nth-child(3) { animation-delay: 6s; }
+.slide:nth-child(4) { animation-delay: 9s; }
+.slide:nth-child(5) { animation-delay: 12s; }
+
+/* Promo banner (single wide image, e.g. index.html second feature) */
+.promo-banner {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
 }
 
-.slide:nth-child(2) { animation-delay: 2s; 
+.promo-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
-.logo{
-    position: absolute;
-      top: 0;
-      left: 0;
+
+/* Location / info strip */
+.info {
+    text-align: center;
+    background-color: var(--parchment);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    max-width: 640px;
+    margin: 0 auto;
+    font-weight: 500;
+    color: var(--coffee-dark);
+}
+
+.info p {
+    max-width: none;
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+footer {
+    background-color: var(--espresso);
+    color: var(--parchment);
+    text-align: center;
+    padding: 1.25rem 1rem;
+    width: 100%;
+    border-top: 3px solid var(--gold);
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   Menu Page — Table
+   ========================================================= */
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0 2.5rem;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.menu-table th {
+    background-color: var(--coffee);
+    color: var(--white);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.menu-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--parchment-dark);
+}
+
+.menu-table tr:last-child td {
+    border-bottom: none;
+}
+
+.menu-table tr:nth-child(even) {
+    background-color: var(--parchment);
+}
+
+.menu-table tbody tr:hover {
+    background-color: var(--gold-light);
+    color: var(--espresso);
+    transition: background-color var(--transition);
+}
+
+.menu-table td:last-child {
+    color: var(--coffee-dark);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   Events Page — Card Gallery
+   ========================================================= */
+.event-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin: 0 auto 2.5rem;
+    max-width: var(--max-width);
+}
+
+.event-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+}
+
+.event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+.event-card .event-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.event-card h3 {
+    color: var(--coffee-dark);
+}
+
+.event-card h3::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: var(--sage);
+    margin: 0.5rem 0 0.75rem;
+    border-radius: 2px;
+}
+
+.event-card p {
+    max-width: none;
+    color: var(--ink);
+    font-size: 0.97rem;
+}
+
+/* =========================================================
+   Contact Page — Form
+   ========================================================= */
+.contact-form {
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--coffee-dark);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--parchment-dark);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background-color: var(--cream);
+    color: var(--ink);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 135, 63, 0.25);
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--coffee);
+    color: var(--white);
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+    background-color: var(--coffee-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.contact-links {
+    text-align: center;
+}
+
+.contact-links p {
+    margin: 0 auto 0.5rem;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 640px) {
+    nav ul {
+        gap: 1.25rem;
+    }
+
+    .slider {
+        height: 240px;
+    }
+
+    main {
+        padding: 1.75rem 1rem 2.5rem;
+    }
+
+    .contact-form {
+        padding: 1.5rem;
+    }
 }
